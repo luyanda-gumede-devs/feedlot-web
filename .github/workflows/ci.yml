@@ -1,0 +1,50 @@
+# CI for the feedlot-web repo (the lender/admin dashboard).
+#
+# NOTE: GitHub only runs workflows from `.github/workflows/` at a repository
+# root. While this code still lives in the monorepo under `packages/web/`, this
+# file is inert; it activates automatically once `packages/web` becomes the root
+# of the standalone `feedlot-web` repo (see SPLIT.md). No changes needed on split.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+
+      # Optional: refresh the contract from the API repo at a pinned tag before
+      # generating. Keep it commented to make contract bumps an explicit, review-
+      # able change (edit API_REF, run `npm run api:types`, commit). Uncomment to
+      # always track a moving tag instead.
+      # - name: Sync API contract (pinned)
+      #   env:
+      #     API_REF: api-v0.0.1
+      #   run: |
+      #     curl -fsSL \
+      #       "https://raw.githubusercontent.com/<org>/feedlot-api/${API_REF}/openapi.json" \
+      #       -o openapi.json
+
+      - name: Generated types match the committed contract
+        # Catches a stale src/api/schema.d.ts (someone changed openapi.json but
+        # forgot to regenerate). Run `npm run api:types` locally and commit.
+        run: |
+          npm run api:types
+          git diff --exit-code src/api/schema.d.ts \
+            || { echo "::error::schema.d.ts is stale — run 'npm run api:types' and commit."; exit 1; }
+
+      - name: Type-check & build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
