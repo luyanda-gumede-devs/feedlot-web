@@ -33,6 +33,9 @@
     "openapi-typescript": "^7.4.0",
     "typescript": "^5.5.4",
     "vite": "^8.0.16"
+  },
+  "overrides": {
+    "js-yaml": "^4.2.0"
   }
 }
 
