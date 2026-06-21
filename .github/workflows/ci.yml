@@ -1,9 +1,4 @@
 # CI for the feedlot-web repo (the lender/admin dashboard).
-#
-# NOTE: GitHub only runs workflows from `.github/workflows/` at a repository
-# root. While this code still lives in the monorepo under `packages/web/`, this
-# file is inert; it activates automatically once `packages/web` becomes the root
-# of the standalone `feedlot-web` repo (see SPLIT.md). No changes needed on split.
 name: ci
 
 on:
@@ -31,7 +26,7 @@ jobs:
       #     API_REF: api-v0.0.1
       #   run: |
       #     curl -fsSL \
-      #       "https://raw.githubusercontent.com/<org>/feedlot-api/${API_REF}/openapi.json" \
+      #       "https://raw.githubusercontent.com/luyanda-gumede-devs/feedlot-api/${API_REF}/openapi.json" \
       #       -o openapi.json
 
       - name: Generated types match the committed contract
