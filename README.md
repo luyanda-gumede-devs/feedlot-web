@@ -7,7 +7,7 @@ Lender & admin **web dashboard** for the Feedlot Weight Tracker.
 This is a read-first console for **agri-finance lenders** and **admins**: browse
 the herd they finance, inspect each animal's auditable weight history, and read
 Average Daily Gain (ADG) for collateral valuation. It talks to the
-[`feedlot-api`](../api) FastAPI backend.
+[`feedlot-api`](https://github.com/luyanda-gumede-devs/feedlot-api) FastAPI backend.
 
 ## Architecture
 
@@ -58,20 +58,18 @@ npm run api:types:live   # regenerate from a running API (http://localhost:8000)
 ```
 
 `openapi.json` is the contract artifact copied from the API repo (pin it to an
-API release tag — see the repo-root `SPLIT.md`). CI regenerates `schema.d.ts`
+API release tag). CI regenerates `schema.d.ts`
 and fails if it differs from what's committed, so the two repos can never drift
 unnoticed.
 
 ## Setup
 
-From this directory (`packages/web`):
-
 ```bash
-npm install          # or `npm install` from the repo root (workspaces)
+npm install
 cp .env.example .env
 ```
 
-Make sure the API is running (see [`packages/api/README.md`](../api/README.md)).
+Make sure the API is running (see the [`feedlot-api` README](https://github.com/luyanda-gumede-devs/feedlot-api#readme)).
 For the simplest local loop, run the API with `AUTH_ENABLED=false` and seed a
 user/membership, then sign in with that user's `auth_subject` as the debug
 subject.
